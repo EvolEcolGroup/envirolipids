@@ -2,9 +2,9 @@
 
 ## Branches
 
-- `codereview` (local): review fixes, CI and website; based on `cleanup_v2`.
-- `cleanup_v2` (pushed): latest development, by Marco and Andrea; contains
-  `cleanup`.
+- `codereview` (pushed): review fixes, CI and website; PR #1 into `dev`.
+- `dev` (pushed): created from `cleanup_v2`; new work should start here.
+- `cleanup_v2`, `cleanup` (pushed): contained in `dev`.
 - `main` (pushed): the old brGDGTNPP, with one README commit that is not in
   `cleanup_v2` and can be dropped.
 
