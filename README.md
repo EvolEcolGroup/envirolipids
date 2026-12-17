@@ -1,4 +1,4 @@
-# brGDGT-NPP
+# envirolipids
 
 R package to predict Net Primary Productivity (NPP) from the relative abundance
 of individual brGDGTs, using a centred log-ratio (CLR) transformation and a
@@ -13,7 +13,7 @@ brGDGT-based estimates.
 
 ```r
 install.packages("devtools")
-devtools::install_github("MarcoVidalCordasco/brGDGT-NPP",
+devtools::install_github("EvolEcolGroup/envirolipids",
                          build_vignettes = TRUE,
                          dependencies = TRUE)
 ```
@@ -38,4 +38,4 @@ climate <- npp_miami(mat = my_mat, map = my_map)   # or npp_thornthwaite()
 autoplot(climate, x = example_data$Age)
 ```
 
-See `vignette("envirolipids-demo")` for the full workflow.
+See `vignette("envirolipids")` for the full workflow.
