@@ -8,6 +8,15 @@
 \description{
 A tool to predict Net Primary Productivity (NPP) from relative abundance of individual brGDGTs using centered log-ratio (CLR) transformation and a pre-trained random forest model. Includes diagnostic tools to assess whether new samples fall within the brGDGT composition space of the training data, identifying potentially unreliable predictions. When mean annual temperature and total annual precipitation are available, the package also computes potential NPP using the Miami and Thornthwaite Memorial models, expressed by default in grams of carbon so that they are comparable with the brGDGT-based estimates.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/EvolEcolGroup/envirolipids}
+  \item \url{https://evolecolgroup.github.io/envirolipids/}
+  \item Report bugs at \url{https://github.com/EvolEcolGroup/envirolipids/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Marco A. Vidal-Cordasco \email{mav54@cam.ac.uk}
 

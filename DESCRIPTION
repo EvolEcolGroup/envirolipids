@@ -19,6 +19,9 @@ Description: A tool to predict Net Primary Productivity (NPP) from relative
     available, the package also computes potential NPP using the Miami and
     Thornthwaite Memorial models, expressed by default in grams of carbon so
     that they are comparable with the brGDGT-based estimates.
+URL: https://github.com/EvolEcolGroup/envirolipids,
+    https://evolecolgroup.github.io/envirolipids/
+BugReports: https://github.com/EvolEcolGroup/envirolipids/issues
 Depends: R (>= 3.5.0)
 Imports: ggplot2 (>= 3.4.0), randomForest, stats
 Suggests: knitr, maps, rmarkdown, testthat (>= 3.0.0)

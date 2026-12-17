@@ -1,5 +1,10 @@
 # envirolipids
 
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/EvolEcolGroup/envirolipids/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/EvolEcolGroup/envirolipids/actions/workflows/R-CMD-check.yaml)
+[![codecov](https://codecov.io/gh/EvolEcolGroup/envirolipids/branch/main/graph/badge.svg)](https://app.codecov.io/gh/EvolEcolGroup/envirolipids)
+<!-- badges: end -->
+
 R package to predict Net Primary Productivity (NPP) from the relative abundance
 of individual brGDGTs, using a centred log-ratio (CLR) transformation and a
 pre-trained random forest model. It includes diagnostic tools to assess

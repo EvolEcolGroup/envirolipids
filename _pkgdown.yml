@@ -1,0 +1,32 @@
+url: https://evolecolgroup.github.io/envirolipids/
+template:
+  bootstrap: 5
+development:
+  mode: auto
+reference:
+  - title: "Describe the samples"
+    contents:
+      - brgdgt_methylation
+  - title: "NPP from brGDGTs"
+    desc: "Check whether samples fall within the training data, then predict Net Primary Productivity."
+    contents:
+      - npp_brgdgt_applicable
+      - npp_brgdgt
+  - title: "Temperature from brGDGTs"
+    desc: "Published temperature calibrations, by sample material."
+    contents:
+      - temp_brgdgt_methods
+      - temp_brgdgt
+  - title: "Potential NPP from climate"
+    contents:
+      - npp_miami
+      - npp_thornthwaite
+  - title: "Plots"
+    contents:
+      - starts_with("autoplot")
+  - title: "Models and data"
+    contents:
+      - load_npp_model
+      - load_temp_model
+      - example_data
+      - modern_example_data
