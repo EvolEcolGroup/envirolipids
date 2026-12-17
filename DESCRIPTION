@@ -1,7 +1,7 @@
 Package: envirolipids
 Type: Package
 Title: Predict NPP from brGDGT data
-Version: 0.1.0
+Version: 0.1.0.9001
 Authors@R: c(
     person("Marco A.", "Vidal-Cordasco", 
            email = "mav54@cam.ac.uk",  
