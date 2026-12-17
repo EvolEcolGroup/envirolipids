@@ -64,7 +64,8 @@
       "naafs2017_gdd_mlr_restricted",
       "russell2018_mbt", "raberg2021_mbt_maf",
       "raberg2021_eq10", "raberg2021_eq11",
-      "zhu2025_1", "zhu2025_2", "zhu2025_6"),
+      "zhu2025_1", "zhu2025_2", "zhu2025_6"
+    ),
     target = c(rep("MAT", 4), "GDD0", "MAT", "GDD0", "MAT", "GDD0",
                "MAT", "GDD0", "MAT", rep("MAF", 6)),
     units = c(rep("degC", 4), "degC-days/year", "degC", "degC-days/year",
@@ -105,21 +106,27 @@
       "Original study, via Naafs (2017)",
       rep("Soil calibration; GDD0 is not a mean temperature", 8),
       "Lacustrine MAT from East African lake sediments (n=65)",
-      "Index-only MAF relationship in Raberg discussion; not their recommended Eq. 10",
+      paste("Index-only MAF relationship in Raberg discussion;",
+            "not their recommended Eq. 10"),
       "Raberg methylation-group fractional-abundance quadratic regression",
       "Raberg full 15-compound fractional-abundance quadratic regression",
       "Freshwater lake sediment; MAF, not MAT",
       "Freshwater lake sediment; MAF, not MAT",
-      "Fitted on mixed lake dataset; performance differs by salinity"),
+      "Fitted on mixed lake dataset; performance differs by salinity"
+    ),
     stringsAsFactors = FALSE
   )
 }
 
 # Equation dispatcher: internal implementation is separate from UI/metadata.
 .predict_temp_equation <- function(f, method, idx) {
-  a <- f$fIa; b <- f$fIb; c <- f$fIc
-  iia <- f$fIIa; iiia <- f$fIIIa
-  iia6 <- f$fIIa_; iiia6 <- f$fIIIa_
+  a <- f$fIa
+  b <- f$fIb
+  c <- f$fIc
+  iia <- f$fIIa
+  iiia <- f$fIIIa
+  iia6 <- f$fIIa_
+  iiia6 <- f$fIIIa_
   m <- idx$mbt5me
   if (method == "peterse2012") {
     return(0.81 - 5.67 * idx$cbt + 31.0 * idx$mbtprime)
@@ -171,7 +178,9 @@
 predict_temp_calibration <- function(fractions, method) {
   meta <- .temp_catalogue()
   match_row <- match(method, meta$method)
-  if (is.na(match_row)) stop("Unknown temperature method: ", method, call. = FALSE)
+  if (is.na(match_row)) {
+    stop("Unknown temperature method: ", method, call. = FALSE)
+  }
   ref <- meta[match_row, , drop = FALSE]
   # The input helper allows a 1% rounding tolerance, so correct that here
   # before calculating individual compound FAs in regression equations.
@@ -181,7 +190,9 @@ predict_temp_calibration <- function(fractions, method) {
   estimate <- .predict_temp_equation(f, method, idx)
   applicable <- if (ref$requires_ir6me_below_0.5) {
     !is.na(idx$ir6me) & idx$ir6me < 0.5
-  } else rep(TRUE, nrow(f))
+  } else {
+    rep(TRUE, nrow(f))
+  }
   estimate[!applicable] <- NA_real_
   data.frame(estimate = estimate, target = ref$target,
              units = ref$units, calibrated_on = ref$calibrated_on,

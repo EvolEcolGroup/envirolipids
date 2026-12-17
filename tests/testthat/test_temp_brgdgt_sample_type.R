@@ -40,7 +40,7 @@ test_that("Naafs, De Jonge and Russell equations match their coefficients", {
     sample_type <- catalogue$sample_group[catalogue$method == method]
     temp_brgdgt(x, sample_type = sample_type, method = method)$estimate
   }
-  
+
   expect_equal(get("dejonge2014_mbt"), -8.57 + 31.45 * mbt)
   expect_equal(get("dejonge2014_mlr"),
                7.17 + 17.1 * f$fIa + 25.9 * f$fIb +
@@ -106,7 +106,7 @@ test_that("sample type filters the available methods", {
   expect_equal(nrow(temp_brgdgt_methods("mineral_soils")), 11L)
   expect_equal(nrow(temp_brgdgt_methods("lake_sediments")), 7L)
   expect_equal(nrow(temp_brgdgt_methods()), 18L)
-  
+
   expect_true("naafs2017_global" %in%
                 temp_brgdgt_methods("mineral_soils")$method)
   expect_false("naafs2017_global" %in%
