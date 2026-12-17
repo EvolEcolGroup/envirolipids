@@ -6,6 +6,9 @@ brgdgt_fractions <- function(data) {
   if (!is.data.frame(data)) {
     stop("`data` must be a data frame", call. = FALSE)
   }
+  if (nrow(data) == 0) {
+    stop("`data` has no rows", call. = FALSE)
+  }
   # all 15 compounds are needed, as the models use every one of them
   missing_cols <- setdiff(BRGDGT_COLS, names(data))
   if (length(missing_cols) > 0) {
