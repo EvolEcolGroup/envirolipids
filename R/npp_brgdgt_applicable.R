@@ -60,7 +60,7 @@ npp_brgdgt_applicable <- function(data, threshold = 0.99, use_pca = TRUE,
   # check the settings first, as bad values fail later with obscure errors
   if (!is.numeric(threshold) || length(threshold) != 1 ||
         is.na(threshold) || threshold <= 0 || threshold > 1) {
-    stop("`threshold` must be a single proportion between 0 and 1",
+    stop("`threshold` must be a single proportion, above 0 and up to 1",
          call. = FALSE)
   }
   if (!is.numeric(n_neighbors) || length(n_neighbors) != 1 ||
