@@ -21,6 +21,7 @@ test_that("invalid brGDGT data is rejected", {
   bad$fIa[1] <- NA
   expect_error(brgdgt_fractions(bad), "missing values")
   expect_error(brgdgt_fractions(as.matrix(example_data)), "data frame")
+  expect_error(brgdgt_fractions(example_data[0, ]), "no rows")
 })
 
 # a defining property of the centred log-ratio transform

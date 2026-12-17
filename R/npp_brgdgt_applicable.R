@@ -51,14 +51,22 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' data(example_data)
 #' check <- npp_brgdgt_applicable(example_data)
 #' check
 #' ggplot2::autoplot(check, type = "pca")
-#' }
 npp_brgdgt_applicable <- function(data, threshold = 0.99, use_pca = TRUE,
                                   n_neighbors = 5, id_col = "ID") {
+  # check the settings first, as bad values fail later with obscure errors
+  if (!is.numeric(threshold) || length(threshold) != 1 ||
+        is.na(threshold) || threshold <= 0 || threshold > 1) {
+    stop("`threshold` must be a single proportion, above 0 and up to 1",
+         call. = FALSE)
+  }
+  if (!is.numeric(n_neighbors) || length(n_neighbors) != 1 ||
+        is.na(n_neighbors) || n_neighbors < 1) {
+    stop("`n_neighbors` must be a single number of at least 1", call. = FALSE)
+  }
   reference <- load_reference_data()
   ids <- get_ids(data, id_col)
   # Put new and training samples in the same CLR space as the models. They are

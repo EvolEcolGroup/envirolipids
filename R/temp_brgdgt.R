@@ -12,7 +12,8 @@
 #' offers lake-sediment calibrations (Russell, Raberg and Zhu).
 #'
 #' MAT = mean annual air temperature (deg C); MAF = mean temperature of months
-#' above freezing (deg C); GDD0 = growing degree days above 0 C (deg C days/year).
+#' above freezing (deg C); GDD0 = growing degree days above 0 C
+#' (deg C days/year).
 #'
 #' Call `temp_brgdgt_methods(sample_type)` to see the methods available for
 #' your material, then pass one of those names as `method`.
@@ -62,7 +63,7 @@ temp_brgdgt <- function(data, sample_type, method = NULL, ci = FALSE,
   }
   sample_type <- .temp_normalize_sample_type(sample_type)
   available <- .temp_methods_for_sample(sample_type)
-  
+
   if (is.null(method)) {
     stop("Please choose `method` for sample_type = '", sample_type,
          "'. Available methods: ", paste(available$method, collapse = ", "),
@@ -70,13 +71,13 @@ temp_brgdgt <- function(data, sample_type, method = NULL, ci = FALSE,
          call. = FALSE)
   }
   if (!is.character(method) || length(method) != 1L ||
-      is.na(method) || !nzchar(method)) {
+        is.na(method) || !nzchar(method)) {
     stop("`method` must be one non-missing method name", call. = FALSE)
   }
   if (!is.logical(ci) || length(ci) != 1L || is.na(ci)) {
     stop("`ci` must be TRUE or FALSE", call. = FALSE)
   }
-  
+
   # Backward-compatible optional RF route. This is not one of the published
   # equations in the method catalogue; the original package did not ship a
   # temperature model. Translate the new material categories to the original
@@ -97,7 +98,7 @@ temp_brgdgt <- function(data, sample_type, method = NULL, ci = FALSE,
     out$material_group <- sample_type
     return(out)
   }
-  
+
   if (!(method %in% available$method)) {
     stop("Method '", method, "' is not available for sample_type = '",
          sample_type, "'. Available methods: ",
@@ -110,7 +111,7 @@ temp_brgdgt <- function(data, sample_type, method = NULL, ci = FALSE,
             "RMSE is reported instead (not a confidence interval).",
             call. = FALSE)
   }
-  
+
   fractions <- brgdgt_fractions(data)
   out <- predict_temp_calibration(fractions, method)
   out$id <- get_ids(data, id_col)
@@ -119,16 +120,16 @@ temp_brgdgt <- function(data, sample_type, method = NULL, ci = FALSE,
   # material category. This does not imply all regional or chemical
   # applicability assumptions of a specific calibration are met.
   out$environment_match <- rep(TRUE, nrow(out))
-  out <- out[, c("id", "sample_type", setdiff(names(out),
-                                              c("id", "sample_type"))), drop = FALSE]
+  first <- c("id", "sample_type")
+  out <- out[, c(first, setdiff(names(out), first)), drop = FALSE]
   rownames(out) <- NULL
-  
+
   if (any(!out$applicable)) {
     warning(sum(!out$applicable),
             " sample(s) fail the IR6me < 0.5 restriction; ",
             "their estimates were set to NA.", call. = FALSE)
   }
-  
+
   meta <- .temp_catalogue()
   ref <- meta[meta$method == method, , drop = FALSE]
   structure(out, class = c("brgdgt_prediction", "data.frame"),
@@ -140,7 +141,7 @@ temp_brgdgt <- function(data, sample_type, method = NULL, ci = FALSE,
 .temp_normalize_sample_type <- function(sample_type) {
   allowed <- c("soils", "mineral_soils", "lake_sediments")
   if (!is.character(sample_type) || length(sample_type) != 1L ||
-      is.na(sample_type) || !nzchar(trimws(sample_type))) {
+        is.na(sample_type) || !nzchar(trimws(sample_type))) {
     stop("`sample_type` must be one of: ", paste(allowed, collapse = ", "),
          call. = FALSE)
   }

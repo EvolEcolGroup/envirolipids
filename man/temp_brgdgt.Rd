@@ -54,7 +54,8 @@ the Naafs calibrations developed for mineral soils. \code{"lake_sediments"}
 offers lake-sediment calibrations (Russell, Raberg and Zhu).
 
 MAT = mean annual air temperature (deg C); MAF = mean temperature of months
-above freezing (deg C); GDD0 = growing degree days above 0 C (deg C days/year).
+above freezing (deg C); GDD0 = growing degree days above 0 C
+(deg C days/year).
 
 Call \code{temp_brgdgt_methods(sample_type)} to see the methods available for
 your material, then pass one of those names as \code{method}.

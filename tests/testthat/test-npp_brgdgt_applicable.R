@@ -56,3 +56,11 @@ test_that("results for a sample do not depend on the rest of the batch", {
 test_that("the applicability check prints a summary", {
   expect_output(print(check), "Samples within domain: ")
 })
+
+test_that("npp_brgdgt_applicable settings are validated", {
+  # a percentage instead of a proportion
+  expect_error(npp_brgdgt_applicable(example_data, threshold = 99),
+               "`threshold` must be")
+  expect_error(npp_brgdgt_applicable(example_data, n_neighbors = 0),
+               "`n_neighbors` must be")
+})

@@ -39,11 +39,13 @@
 }
 
 # Fractions within the structural methylation groups of Raberg et al.
-# (2021), Table A1. They differ from conventional 15-compound fractions.
+# (2021), Table A1. They differ from conventional 15-compound fractions: each
+# group holds the compounds with the same number of rings that differ only in
+# methylation. The 6-methyl isomers are not part of these groups.
 .temp_raberg_meth <- function(f) {
-  a <- f$fIa + f$fIIa + f$fIIIa + f$fIIa_ + f$fIIIa_
-  b <- f$fIb + f$fIIb + f$fIIIb + f$fIIb_ + f$fIIIb_
-  c <- f$fIc + f$fIIc + f$fIIIc + f$fIIc_ + f$fIIIc_
+  a <- f$fIa + f$fIIa + f$fIIIa
+  b <- f$fIb + f$fIIb + f$fIIIb
+  c <- f$fIc + f$fIIc + f$fIIIc
   list(ib = .temp_ratio(f$fIb, b),
        iia = .temp_ratio(f$fIIa, a),
        iib = .temp_ratio(f$fIIb, b),
@@ -64,7 +66,8 @@
       "naafs2017_gdd_mlr_restricted",
       "russell2018_mbt", "raberg2021_mbt_maf",
       "raberg2021_eq10", "raberg2021_eq11",
-      "zhu2025_1", "zhu2025_2", "zhu2025_6"),
+      "zhu2025_1", "zhu2025_2", "zhu2025_6"
+    ),
     target = c(rep("MAT", 4), "GDD0", "MAT", "GDD0", "MAT", "GDD0",
                "MAT", "GDD0", "MAT", rep("MAF", 6)),
     units = c(rep("degC", 4), "degC-days/year", "degC", "degC-days/year",
@@ -92,7 +95,7 @@
                  "MBT'5me", "MBT'5me", "Eq. 10", "Eq. 11",
                  "Calibration 1", "Calibration 2", "Calibration 6"),
     rmse = c(5.0, 4.9, 4.7, 5.3, 1779, 4.7, 1319,
-             4.1, 1326, 3.8, 1079, 2.14, NA_real_, 2.14, 1.97,
+             4.1, 1326, 3.8, 1079, 2.44, NA_real_, 2.14, 1.97,
              2.65, 2.33, NA_real_),
     rmse_context = c(rep("calibration", 11), "calibration", NA_character_,
                      "calibration", "calibration", "test set", "test set",
@@ -105,21 +108,27 @@
       "Original study, via Naafs (2017)",
       rep("Soil calibration; GDD0 is not a mean temperature", 8),
       "Lacustrine MAT from East African lake sediments (n=65)",
-      "Index-only MAF relationship in Raberg discussion; not their recommended Eq. 10",
+      paste("Index-only MAF relationship in Raberg discussion;",
+            "not their recommended Eq. 10"),
       "Raberg methylation-group fractional-abundance quadratic regression",
       "Raberg full 15-compound fractional-abundance quadratic regression",
       "Freshwater lake sediment; MAF, not MAT",
       "Freshwater lake sediment; MAF, not MAT",
-      "Fitted on mixed lake dataset; performance differs by salinity"),
+      "Fitted on mixed lake dataset; performance differs by salinity"
+    ),
     stringsAsFactors = FALSE
   )
 }
 
 # Equation dispatcher: internal implementation is separate from UI/metadata.
 .predict_temp_equation <- function(f, method, idx) {
-  a <- f$fIa; b <- f$fIb; c <- f$fIc
-  iia <- f$fIIa; iiia <- f$fIIIa
-  iia6 <- f$fIIa_; iiia6 <- f$fIIIa_
+  a <- f$fIa
+  b <- f$fIb
+  c <- f$fIc
+  iia <- f$fIIa
+  iiia <- f$fIIIa
+  iia6 <- f$fIIa_
+  iiia6 <- f$fIIIa_
   m <- idx$mbt5me
   if (method == "peterse2012") {
     return(0.81 - 5.67 * idx$cbt + 31.0 * idx$mbtprime)
@@ -171,7 +180,9 @@
 predict_temp_calibration <- function(fractions, method) {
   meta <- .temp_catalogue()
   match_row <- match(method, meta$method)
-  if (is.na(match_row)) stop("Unknown temperature method: ", method, call. = FALSE)
+  if (is.na(match_row)) {
+    stop("Unknown temperature method: ", method, call. = FALSE)
+  }
   ref <- meta[match_row, , drop = FALSE]
   # The input helper allows a 1% rounding tolerance, so correct that here
   # before calculating individual compound FAs in regression equations.
@@ -181,7 +192,9 @@ predict_temp_calibration <- function(fractions, method) {
   estimate <- .predict_temp_equation(f, method, idx)
   applicable <- if (ref$requires_ir6me_below_0.5) {
     !is.na(idx$ir6me) & idx$ir6me < 0.5
-  } else rep(TRUE, nrow(f))
+  } else {
+    rep(TRUE, nrow(f))
+  }
   estimate[!applicable] <- NA_real_
   data.frame(estimate = estimate, target = ref$target,
              units = ref$units, calibrated_on = ref$calibrated_on,

@@ -10,6 +10,10 @@ check_climate <- function(mat, map, id) {
   if (length(mat) != length(map)) {
     stop("`mat` and `map` must have the same length", call. = FALSE)
   }
+  # negative precipitation is impossible, and would give negative NPP or AET
+  if (any(map < 0, na.rm = TRUE)) {
+    stop("`map` must not be negative", call. = FALSE)
+  }
   if (is.null(id)) id <- seq_along(mat)
   if (length(id) != length(mat)) {
     stop("`id` must have the same length as `mat`", call. = FALSE)

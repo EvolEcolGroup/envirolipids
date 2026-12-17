@@ -43,10 +43,8 @@ and a pre-trained random forest model. Check first whether your samples
 fall within the training data with \code{\link[=npp_brgdgt_applicable]{npp_brgdgt_applicable()}}.
 }
 \examples{
-\dontrun{
 data(example_data)
 npp <- npp_brgdgt(example_data, sample_type = "Lacustrine Sediment")
 npp
 ggplot2::autoplot(npp, x = example_data$Age)
-}
 }

@@ -40,7 +40,7 @@ test_that("Naafs, De Jonge and Russell equations match their coefficients", {
     sample_type <- catalogue$sample_group[catalogue$method == method]
     temp_brgdgt(x, sample_type = sample_type, method = method)$estimate
   }
-  
+
   expect_equal(get("dejonge2014_mbt"), -8.57 + 31.45 * mbt)
   expect_equal(get("dejonge2014_mlr"),
                7.17 + 17.1 * f$fIa + 25.9 * f$fIb +
@@ -53,6 +53,9 @@ test_that("Naafs, De Jonge and Russell equations match their coefficients", {
                6152.9 * f$fIa + 8272.1 * f$fIb -
                  8015.8 * f$fIIa + 2509.4)
   expect_equal(get("russell2018_mbt"), -1.21 + 32.42 * mbt)
+  # 2.14 is the RMSE of another equation (Eq. 9) in Russell et al. (2018)
+  catalogue <- temp_brgdgt_methods()
+  expect_equal(catalogue$rmse[catalogue$method == "russell2018_mbt"], 2.44)
   expect_equal(get("raberg2021_mbt_maf"), -0.5 + 30.4 * mbt)
   expect_equal(get("zhu2025_1"), 28.830 * mbt - 0.268)
   expect_equal(get("zhu2025_2"),
@@ -60,6 +63,25 @@ test_that("Naafs, De Jonge and Russell equations match their coefficients", {
                  16.041 * f$fIIa + 9.706 * f$fIIa_ -
                  7.293 * f$fIIIa - 5.578 * f$fIIIa_ + 8.233)
   expect_equal(get("zhu2025_6"), 23.966 * f$fIa + 70.362 * f$fIb + 2.166)
+})
+
+test_that("Raberg Eq. 10 and 11 match their coefficients", {
+  x <- temp_test_data()
+  f <- brgdgt_fractions(x)
+  # Eq. 10 uses fractions within groups of 5-methyl compounds only
+  a <- f$fIa + f$fIIa + f$fIIIa
+  b <- f$fIb + f$fIIb + f$fIIIb
+  c <- f$fIc + f$fIIc + f$fIIIc
+  eq10 <- temp_brgdgt(x, "lake_sediments", "raberg2021_eq10")$estimate
+  expect_equal(eq10,
+               92.9 + 63.84 * (f$fIb / b)^2 - 130.51 * f$fIb / b -
+                 28.77 * (f$fIIa / a)^2 - 72.28 * (f$fIIb / b)^2 -
+                 5.88 * (f$fIIc / c)^2 + 20.89 * (f$fIIIa / a)^2 -
+                 40.54 * f$fIIIa / a - 80.47 * f$fIIIb / b)
+  eq11 <- temp_brgdgt(x, "lake_sediments", "raberg2021_eq11")$estimate
+  expect_equal(eq11,
+               -8.06 + 37.52 * f$fIa - 266.83 * f$fIb^2 + 133.42 * f$fIb +
+                 100.85 * f$fIIa_^2 + 58.15 * f$fIIIa_^2 + 12.79 * f$fIIIa)
 })
 
 test_that("original Peterse 2012 equation uses MBT prime and log10 CBT", {
@@ -106,7 +128,7 @@ test_that("sample type filters the available methods", {
   expect_equal(nrow(temp_brgdgt_methods("mineral_soils")), 11L)
   expect_equal(nrow(temp_brgdgt_methods("lake_sediments")), 7L)
   expect_equal(nrow(temp_brgdgt_methods()), 18L)
-  
+
   expect_true("naafs2017_global" %in%
                 temp_brgdgt_methods("mineral_soils")$method)
   expect_false("naafs2017_global" %in%

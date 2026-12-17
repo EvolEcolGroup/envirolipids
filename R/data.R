@@ -34,7 +34,6 @@
 #' @source Natural archive samples. For demonstration purposes only.
 #'
 #' @examples
-#' \dontrun{
 #' # Load the example data
 #' data(example_data)
 #'
@@ -49,7 +48,6 @@
 #'                  "fIIc", "fIIc_", "fIIIa", "fIIIa_", "fIIIb", "fIIIb_",
 #'                  "fIIIc", "fIIIc_")
 #' rowSums(example_data[, brGDGT_cols])
-#' }
 #'
 "example_data"
 

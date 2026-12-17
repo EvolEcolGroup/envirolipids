@@ -76,10 +76,8 @@ With the default \code{threshold = 0.99}, only the most extreme 1\% of training
 samples lie beyond the cut-off.
 }
 \examples{
-\dontrun{
 data(example_data)
 check <- npp_brgdgt_applicable(example_data)
 check
 ggplot2::autoplot(check, type = "pca")
-}
 }
