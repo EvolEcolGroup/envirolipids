@@ -8,10 +8,8 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' model <- load_npp_model()
 #' model$finalModel
-#' }
 load_npp_model <- function() {
   readRDS(extdata_path("model_brGDGT-NPP_all1.rds"))
 }

@@ -25,12 +25,10 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' data(example_data)
 #' npp <- npp_brgdgt(example_data, sample_type = "Lacustrine Sediment")
 #' npp
 #' ggplot2::autoplot(npp, x = example_data$Age)
-#' }
 npp_brgdgt <- function(data, sample_type, ci = TRUE, id_col = "ID",
                        model = load_npp_model()) {
   # All the work is shared with temp_brgdgt(); only the model and the labels

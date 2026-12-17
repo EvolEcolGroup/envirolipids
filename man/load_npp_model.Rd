@@ -18,8 +18,6 @@ A \code{train} object (caret) wrapping a \code{randomForest} model.
 \code{load_temp_model()} loads the model used by \code{\link[=temp_brgdgt]{temp_brgdgt()}}.
 }
 \examples{
-\dontrun{
 model <- load_npp_model()
 model$finalModel
-}
 }

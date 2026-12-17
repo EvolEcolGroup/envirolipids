@@ -44,7 +44,6 @@ The dataset contains 50 samples from a sediment core. All brGDGT abundances
 are expressed as fractions (summing to 1 per sample).
 }
 \examples{
-\dontrun{
 # Load the example data
 data(example_data)
 
@@ -59,7 +58,6 @@ brGDGT_cols <- c("fIa", "fIb", "fIc", "fIIa", "fIIa_", "fIIb", "fIIb_",
                  "fIIc", "fIIc_", "fIIIa", "fIIIa_", "fIIIb", "fIIIb_",
                  "fIIIc", "fIIIc_")
 rowSums(example_data[, brGDGT_cols])
-}
 
 }
 \keyword{datasets}
