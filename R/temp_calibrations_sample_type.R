@@ -39,11 +39,13 @@
 }
 
 # Fractions within the structural methylation groups of Raberg et al.
-# (2021), Table A1. They differ from conventional 15-compound fractions.
+# (2021), Table A1. They differ from conventional 15-compound fractions: each
+# group holds the compounds with the same number of rings that differ only in
+# methylation. The 6-methyl isomers are not part of these groups.
 .temp_raberg_meth <- function(f) {
-  a <- f$fIa + f$fIIa + f$fIIIa + f$fIIa_ + f$fIIIa_
-  b <- f$fIb + f$fIIb + f$fIIIb + f$fIIb_ + f$fIIIb_
-  c <- f$fIc + f$fIIc + f$fIIIc + f$fIIc_ + f$fIIIc_
+  a <- f$fIa + f$fIIa + f$fIIIa
+  b <- f$fIb + f$fIIb + f$fIIIb
+  c <- f$fIc + f$fIIc + f$fIIIc
   list(ib = .temp_ratio(f$fIb, b),
        iia = .temp_ratio(f$fIIa, a),
        iib = .temp_ratio(f$fIIb, b),

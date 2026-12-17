@@ -62,6 +62,25 @@ test_that("Naafs, De Jonge and Russell equations match their coefficients", {
   expect_equal(get("zhu2025_6"), 23.966 * f$fIa + 70.362 * f$fIb + 2.166)
 })
 
+test_that("Raberg Eq. 10 and 11 match their coefficients", {
+  x <- temp_test_data()
+  f <- brgdgt_fractions(x)
+  # Eq. 10 uses fractions within groups of 5-methyl compounds only
+  a <- f$fIa + f$fIIa + f$fIIIa
+  b <- f$fIb + f$fIIb + f$fIIIb
+  c <- f$fIc + f$fIIc + f$fIIIc
+  eq10 <- temp_brgdgt(x, "lake_sediments", "raberg2021_eq10")$estimate
+  expect_equal(eq10,
+               92.9 + 63.84 * (f$fIb / b)^2 - 130.51 * f$fIb / b -
+                 28.77 * (f$fIIa / a)^2 - 72.28 * (f$fIIb / b)^2 -
+                 5.88 * (f$fIIc / c)^2 + 20.89 * (f$fIIIa / a)^2 -
+                 40.54 * f$fIIIa / a - 80.47 * f$fIIIb / b)
+  eq11 <- temp_brgdgt(x, "lake_sediments", "raberg2021_eq11")$estimate
+  expect_equal(eq11,
+               -8.06 + 37.52 * f$fIa - 266.83 * f$fIb^2 + 133.42 * f$fIb +
+                 100.85 * f$fIIa_^2 + 58.15 * f$fIIIa_^2 + 12.79 * f$fIIIa)
+})
+
 test_that("original Peterse 2012 equation uses MBT prime and log10 CBT", {
   x <- temp_test_data()
   f <- brgdgt_fractions(x)
