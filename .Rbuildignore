@@ -3,3 +3,10 @@
 ^data-raw$
 ^LICENSE\.md$
 ^\.lintr$
+^\.github$
+^codecov\.yml$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^dev_notes$
+^\.claude$
