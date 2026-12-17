@@ -95,7 +95,7 @@
                  "MBT'5me", "MBT'5me", "Eq. 10", "Eq. 11",
                  "Calibration 1", "Calibration 2", "Calibration 6"),
     rmse = c(5.0, 4.9, 4.7, 5.3, 1779, 4.7, 1319,
-             4.1, 1326, 3.8, 1079, 2.14, NA_real_, 2.14, 1.97,
+             4.1, 1326, 3.8, 1079, 2.44, NA_real_, 2.14, 1.97,
              2.65, 2.33, NA_real_),
     rmse_context = c(rep("calibration", 11), "calibration", NA_character_,
                      "calibration", "calibration", "test set", "test set",

@@ -53,6 +53,9 @@ test_that("Naafs, De Jonge and Russell equations match their coefficients", {
                6152.9 * f$fIa + 8272.1 * f$fIb -
                  8015.8 * f$fIIa + 2509.4)
   expect_equal(get("russell2018_mbt"), -1.21 + 32.42 * mbt)
+  # 2.14 is the RMSE of another equation (Eq. 9) in Russell et al. (2018)
+  catalogue <- temp_brgdgt_methods()
+  expect_equal(catalogue$rmse[catalogue$method == "russell2018_mbt"], 2.44)
   expect_equal(get("raberg2021_mbt_maf"), -0.5 + 30.4 * mbt)
   expect_equal(get("zhu2025_1"), 28.830 * mbt - 0.268)
   expect_equal(get("zhu2025_2"),
