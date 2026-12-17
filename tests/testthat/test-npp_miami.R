@@ -31,6 +31,7 @@ test_that("npp_miami inputs are validated", {
   expect_error(npp_miami(1:3, 1:2), "same length")
   expect_error(npp_miami("10", 100), "numeric")
   expect_error(npp_miami(1:3, 1:3, id = 1:2), "`id`")
+  expect_error(npp_miami(10, -100), "must not be negative")
 })
 
 test_that("npp_miami results print with their units", {

@@ -41,4 +41,5 @@ test_that("npp_thornthwaite inputs are validated", {
   expect_error(npp_thornthwaite(1:3, 1:2), "same length")
   expect_error(npp_thornthwaite("10", 100), "numeric")
   expect_error(npp_thornthwaite(1:3, 1:3, id = 1:2), "`id`")
+  expect_error(npp_thornthwaite(10, -100), "must not be negative")
 })
