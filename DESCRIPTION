@@ -1,6 +1,6 @@
 Package: envirolipids
 Type: Package
-Title: Predict NPP from brGDGT data
+Title: Environmental reconstruction and ecosystem productivity estimation using branched GDGTs
 Version: 0.1.0.9001
 Authors@R: c(
     person("Marco A.", "Vidal-Cordasco", 
@@ -32,3 +32,4 @@ LazyData: true
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.2
+RoxygenNote: 7.3.3

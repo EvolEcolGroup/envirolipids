@@ -1,10 +1,10 @@
 ---
-title: "envirolipids: Complete Workflow Tutorial"
+title: "Getting started with envirolipids"
 author: "Vidal-Cordasco, M. and Manica, A."
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{envirolipids: Complete Workflow Tutorial}
+  %\VignetteIndexEntry{Getting started with envirolipids}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -18,16 +18,32 @@ knitr::opts_chunk$set(
 )
 ```
 
-envirolipids predicts Net Primary Productivity (NPP) from brGDGTs. The workflow is the same for modern
-samples and for paleo records, but the results are presented differently:
 
-* **modern data** are a set of separate samples, plotted **by sample**;
-* **paleo data** are a sequence through time, plotted **against age**.
+## Introduction
 
-This vignette works through one example of each. Every step is a separate
-function that returns an object: `print()` shows the results as a table and
-`autoplot()` plots them. By default `autoplot()` plots by sample. Passing a
-numeric `x` (such as age) plots a series instead.
+`envirolipids` provides tools for reconstructing thermal conditions
+and terrestrial net primary productivity (NPP) from branched
+glycerol dialkyl glycerol tetraethers (brGDGTs).
+
+The package combines published brGDGT-based thermal calibrations,
+a random forest model for NPP estimation, and climate-based
+productivity models.
+
+The main functionalities include:
+
+- Characterising brGDGT distributions.
+- Reconstructing thermal conditions using published calibrations.
+- Estimating terrestrial NPP from brGDGTs.
+- Assessing the applicability domain of the NPP model.
+- Estimating NPP from climatic variables.
+- Visualising modern and palaeoenvironmental reconstructions.
+
+This introductory tutorial focuses on the brGDGT-based NPP
+workflow using two example datasets: modern environmental samples
+and a palaeoenvironmental sediment record.
+
+Modern samples are visualised individually, whereas
+palaeoenvironmental samples are plotted against age.
 
 ```{r}
 library(envirolipids)
@@ -188,6 +204,73 @@ head(paleo_npp)
 autoplot(paleo_npp, x = example_data$Age, xlab = "Age (years BP)")
 ```
 
+
+
+## Thermal reconstruction
+
+`envirolipids` includes 18 published calibration methods for
+estimating thermal variables from brGDGT distributions in soils
+and lake sediments.
+
+Three different thermal variables can be reconstructed:
+
+| Variable | Description | Units |
+|----------|-------------|-------|
+| MAT | Mean annual temperature | °C |
+| MAF | Mean temperature of months above freezing | °C |
+| GDD0 | Growing degree days above 0°C | °C days/year |
+
+### Available calibrations
+
+The available methods can be inspected using
+`temp_brgdgt_methods()`.
+
+```{r available-calibrations}
+methods <- temp_brgdgt_methods()
+
+knitr::kable(
+  methods[, c("method", "target", "calibrated_on", "publication")],
+  col.names = c("Method", "Target", "Calibration dataset", "Reference")
+)
+```
+
+Calibration selection should consider the sample type,
+the target variable and any restrictions associated with
+the original calibration.
+
+Some calibrations require an IR6ME value below 0.5.
+
+### Calibration performance
+
+```{r calibration-performance}
+knitr::kable(
+  methods[, c("method", "target", "units", "rmse", "rmse_context")],
+  col.names = c("Method", "Target", "Units", "RMSE", "Context")
+)
+```
+
+Reported RMSE values should be interpreted in the context of
+the original studies. Calibration and test-set errors are
+not directly comparable.
+
+
+## Climate-based net primary productivity
+
+In addition to brGDGT-based estimates, `envirolipids`
+provides two climate-based approaches for estimating net
+primary productivity (NPP).
+
+### Miami model
+
+The function `npp_miami()` estimates NPP using the Miami model.
+
+### Thornthwaite model
+
+The function `npp_thornthwaite()` estimates NPP using the
+Thornthwaite model.
+
+These approaches allow users to compare climate-based estimates
+of productivity with estimates derived from brGDGT distributions.
 
 # Session information
 

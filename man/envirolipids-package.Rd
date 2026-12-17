@@ -4,7 +4,7 @@
 \name{envirolipids-package}
 \alias{envirolipids}
 \alias{envirolipids-package}
-\title{envirolipids: Predict NPP from brGDGT data}
+\title{envirolipids: Environmental reconstruction and ecosystem productivity estimation using branched GDGTs}
 \description{
 A tool to predict Net Primary Productivity (NPP) from relative abundance of individual brGDGTs using centered log-ratio (CLR) transformation and a pre-trained random forest model. Includes diagnostic tools to assess whether new samples fall within the brGDGT composition space of the training data, identifying potentially unreliable predictions. When mean annual temperature and total annual precipitation are available, the package also computes potential NPP using the Miami and Thornthwaite Memorial models, expressed by default in grams of carbon so that they are comparable with the brGDGT-based estimates.
 }
@@ -22,7 +22,6 @@ Useful links:
 
 Authors:
 \itemize{
-  \item Marco A. Vidal-Cordasco \email{mav54@cam.ac.uk}
   \item Andrea Manica \email{am315@cam.ac.uk}
 }
 

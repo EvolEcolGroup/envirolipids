@@ -5,14 +5,47 @@
 [![codecov](https://codecov.io/gh/EvolEcolGroup/envirolipids/branch/main/graph/badge.svg)](https://app.codecov.io/gh/EvolEcolGroup/envirolipids)
 <!-- badges: end -->
 
-R package to predict Net Primary Productivity (NPP) from the relative abundance
-of individual brGDGTs, using a centred log-ratio (CLR) transformation and a
-pre-trained random forest model. It includes diagnostic tools to assess
-whether new samples fall within the brGDGT composition space of the training
-data. When mean annual temperature and total annual precipitation are available,
-the package also computes potential NPP with the Miami and Thornthwaite Memorial
-models, in grams of carbon by default so that they can be compared with the
-brGDGT-based estimates.
+
+**Environmental reconstruction and ecosystem productivity estimation
+using brGDGTs**
+
+`envirolipids` is an R package for reconstructing thermal conditions
+and terrestrial net primary productivity (NPP) from branched glycerol
+dialkyl glycerol tetraethers (brGDGTs).
+
+The package integrates published temperature calibrations,
+machine learning approaches and climate-based productivity models
+within a common framework for modern environmental studies,
+palaeoclimatology and palaeoecology.
+
+## Main features
+
+### Thermal reconstruction
+
+The package implements 18 published calibration methods for
+reconstructing thermal conditions from soils and lake sediments.
+
+- Mean annual temperature (MAT).
+- Mean temperature of months above freezing (MAF).
+- Growing degree days above 0°C (GDD0).
+
+Available calibrations include those developed by Peterse et al.
+(2012), De Jonge et al. (2014), Naafs et al. (2017),
+Russell et al. (2018), Raberg et al. (2021) and Zhu et al. (2025).
+
+### Net primary productivity
+
+- Random forest estimation of NPP from brGDGT distributions.
+- Climate-based NPP estimation using the Miami model.
+- Climate-based NPP estimation using the Thornthwaite model.
+
+### Model applicability
+
+- Assessment of the applicability domain of the brGDGT-based
+  NPP model.
+- Mahalanobis distances relative to the training dataset.
+- Identification of modern analogues.
+- Principal component analysis (PCA).
 
 ## Installation
 
